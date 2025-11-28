@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "mssql2": {
+      "serviceConnectorResourceId": "/subscriptions/[parameters('subscriptionId')]/resourcegroups/[parameters('serviceConnectorResourceGroupName')]/providers/Microsoft.Web/sites/BMPProject20250518185649/providers/Microsoft.ServiceLinker/linkers/ConnectionStringsDatabaseConnectionStrin_ACB0F47B61",
+      "secretStore": "AzureAppSettings",
+      "resourceId": "/subscriptions/[parameters('subscriptionId')]/resourcegroups/[parameters('resourceGroupName')]/providers/Microsoft.Sql/servers/maindbserv/databases/main_db",
+      "type": "mssql.azure",
+      "connectionId": "ConnectionStrings:DatabaseConnectionString"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+﻿@model List<BMPProject.Models.Settings>
+
+@{
+    string Transform(string text)
+    {
+        switch (text)
+        {
+            case "spiral":
+                return "Спіральний";
+            case "mosaic":
+                return "Мозаїчний";
+            case "wave":
+                return "Хвилястий";
+            case "scheme1":
+                return "Синьо-Жовтий";
+            case "scheme2":
+                return "Зелено-Фіолетовий";
+            case "scheme3":
+                return "Червоно-Синій";
+            default:
+                return text; 
+        }
+    }
+
+}
+<div class="panel" id="history-panel">
+    <h3>Історія обробки</h3>
+    <div class="history-container">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="history-item">
+                    <p><b>Алгоритм:</b> @Transform(item.LastBitMapAlgoritm)</p>
+                    <p><b>Кольорова схема:</b> @Transform(item.LastColorScheme)</p>
+                    <p><b>Дата:</b> @item.LastUpdateTime</p>
+                    <p><b>Секретне повідомлення:</b> @item.SecretMassege</p>
+                    <div>
+                        <b>Оригінал:</b>
+                        <img src="@item.OriginalImage" alt="Оригінал" class="history-img" />
+                    </div>
+                    <div>
+                        <b>Результат:</b>
+                        <img src="@item.OutPutImage" alt="Результат" class="history-img" />
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Історія обробки порожня.</p>
+        }
+    </div>
+</div>

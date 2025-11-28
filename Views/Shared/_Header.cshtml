@@ -1,0 +1,97 @@
+﻿<style>
+    header {
+        background-color: #080710; /* Колір фону хедера */
+        padding: 10px; /* Відступи в середині хедера */
+        margin-bottom: 100px; /* Нижній відступ хедера */
+        color: #fff; /* Колір тексту в хедері */
+        display: flex; /* Використовуємо flexbox для розташування елементів в хедері */
+        justify-content: space-between; /* Рівномірно розташовуємо елементи по ширині хедера */
+        align-items: center; /* Вертикально центруємо елементи */
+    }
+
+    /* Стилі для лого */
+    #logo {
+        max-width: 70px; /* Максимальна ширина лого */
+        max-height: 70px; /* Максимальна висота лого */
+        cursor: pointer; /* Додаємо покажчик, щоб показати, що лого є клікабельним */
+    }
+
+    /* Стилі для посилань у хедері */
+    nav {
+        margin-top: 5px; /* Відступи від верху хедера для посилань */
+    }
+
+        nav ul {
+            list-style: none; /* Видаляємо маркери списку */
+            padding: 0; /* Видаляємо внутрішні відступи у списку */
+        }
+
+        nav li {
+            display: inline-block; /* Зробити елементи блоків, що йдуть в ряд */
+        }
+
+        /* Загальні стилі для посилань */
+        nav a, nav button {
+            color: #fff; /* Колір тексту посилань та кнопки */
+            margin: 0 15px; /* Відступи між посиланнями та кнопками */
+            text-decoration: none; /* Заборона підчеркування посилань */
+            font-family: 'Poppins', sans-serif; /* Сучасний шрифт */
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Плавний ефект для всіх змін */
+        }
+
+    /* Стилі для кнопок "Увійти" та "Зареєструватися" */
+    #login, #register {
+        display: inline-block;
+        padding: 10px 15px; /* Відступи всередині кнопок */
+        border: 2px solid gold; /* Золота рамка */
+        background-color: #333; /* Темний фон */
+        color: gold; /* Золотий текст */
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background-color 0.3s, color 0.3s, transform 0.2s ease; /* Плавний ефект при наведенні */
+    }
+
+        /* Ефекти при наведенні */
+        #login:hover, #register:hover {
+            background-color: gold; /* Золотий фон */
+            color: #333; /* Темний текст */
+            transform: scale(1.05); /* Невелике збільшення кнопки */
+        }
+
+        #login:active, #register:active {
+            transform: scale(1); /* Повернення до нормального розміру при кліку */
+        }
+
+    /* Акцент для активного пункту меню */
+    nav a.active {
+        color: gold; /* Золотий текст для активного пункту */
+        font-weight: bold;
+    }
+
+</style>
+
+<header>
+    <nav>
+        <ul>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <li>
+                    <div id="account-link">
+                        Аккаунт
+                        <div id="overlay">
+                            <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/">
+                                <button id="logout" type="submit">Logout</button>
+                            </form>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </nav>
+</header>
+

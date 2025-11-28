@@ -1,0 +1,202 @@
+﻿@model List<BMPProject.Models.Settings>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMP Processor</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<style>
+    #pattern-panel .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #pattern-panel select,
+    #pattern-panel input[type="text"] {
+        padding: 10px 12px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #pattern-panel label.hide-message-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    #hide-checkbox {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    #pattern-panel button {
+        background-color: #007bff;
+        border: none;
+        color: white;
+        font-weight: 500;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        width: fit-content;
+        min-width: 120px;
+    }
+
+        #pattern-panel button + button {
+            margin-left: 10px;
+        }
+
+    /* Для кнопок зробимо рядок */
+    #pattern-panel .button-group {
+        display: flex;
+        margin-top: 10px;
+    }
+
+    .popup {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        z-index: 1000;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+    }
+
+        .popup.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+</style>
+
+<body>
+    @{
+        var latestItem = Model.OrderByDescending(m => m.LastUpdateTime).FirstOrDefault();
+    }
+
+    <div class="container">
+        <!-- Основна секція -->
+        <div id="main-section">
+            <!-- Робота з файлами -->
+            <div class="panel">
+                <button id="open-file-btn" class="primary-btn">Відкрити BMP файл</button>
+                <input type="file" id="file-input" accept=".bmp" style="display: none" />
+            </div>
+
+            <!-- Візерунки + вкладання повідомлення -->
+            <div class="panel" id="pattern-panel">
+                <h3>Створення візерунку та вкладання повідомлення</h3>
+                <div class="controls">
+                    <select id="pattern-select">
+                        <option value="spiral" selected="@(Model.FirstOrDefault()?.LastBitMapAlgoritm == "spiral" ? "selected" : null)">Спіральний</option>
+                        <option value="wave" selected="@(Model.FirstOrDefault()?.LastBitMapAlgoritm == "wave" ? "selected" : null)">Хвильовий</option>
+                        <option value="mosaic" selected="@(Model.FirstOrDefault()?.LastBitMapAlgoritm == "mosaic" ? "selected" : null)">Мозаїчний</option>
+                    </select>
+
+                    <select id="color-scheme">
+                        <option value="scheme1" selected="@(Model.FirstOrDefault()?.LastColorScheme == "scheme1" ? "selected" : null)">Синьо-жовтий</option>
+                        <option value="scheme2" selected="@(Model.FirstOrDefault()?.LastColorScheme == "scheme2" ? "selected" : null)">Зелено-фіолетовий</option>
+                        <option value="scheme3" selected="@(Model.FirstOrDefault()?.LastColorScheme == "scheme3" ? "selected" : null)">Червоно-синій</option>
+                    </select>
+
+                    <label class="hide-message-label" for="hide-checkbox">
+                        <input type="checkbox" id="hide-checkbox" />
+                        Вкласти повідомлення
+                    </label>
+
+                    <input type="text" id="message-input" placeholder="Введіть повідомлення" value="@Model.FirstOrDefault()?.SecretMassege" />
+
+                    <div class="button-group">
+                        <button id="generate-btn">Створити</button>
+                        <button id="save-btn">Зберегти</button>
+                    </div>
+                </div>
+            </div>
+         
+            <!-- Попередній перегляд -->
+
+            <div class="panel" id="preview-panel">
+                <div class="canvas-container">
+                    <div>
+                        <h4>Оригінал</h4>
+                        <canvas id="source-canvas"></canvas>
+                    </div>
+                    <div>
+                        <h4>Результат</h4>
+                        <canvas id="result-canvas"></canvas>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Стеганографія: витягнення повідомлення -->
+            <div id="stego-panel">
+                <div id="extract-column">
+                    <label for="bmp-file">Завантажити .bmp файл для витягнення повідомлення</label>
+                    <input type="file" id="bmp-file" accept=".bmp" />
+                    <label for="message-output">Розшифроване повідомлення</label>
+                    <textarea id="message-output" placeholder="Повідомлення буде тут" rows="4" readonly></textarea>
+                </div>
+            </div>
+
+            <!-- Історія -->
+            <div id="history-panel">
+                <!-- Контент, який буде оновлюватися(частичне представлення буде обновлюватися функцією updateHistory) -->
+            </div>
+
+            <!-- Нижня панель -->
+            <div class="footer">
+                <button id="help-btn">Довідка</button>
+                <button id="about-btn">Про програму</button>
+            </div>
+        </div>
+
+        <!-- Модальне вікно -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modal-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bmpProcessor.js"></script>
+    <script src="js/steganography.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/saveState.js"></script>
+
+    <div id="popup" class="popup hidden">Параметри успішно застосовані!</div>
+
+    <script>
+        function applySettings(algorithm, colorScheme, secretMessage) {
+            document.getElementById("pattern-select").value = algorithm;
+            document.getElementById("color-scheme").value = colorScheme;
+            document.getElementById("message-input").value = secretMessage;
+            document.getElementById("hide-checkbox").checked = !!secretMessage;
+
+            // Показуємо спливаюче повідомлення
+            const popup = document.getElementById("popup");
+            popup.classList.remove("hidden");
+            setTimeout(() => popup.classList.add("hidden"), 3000); // Ховаємо через 3 секунди
+        }
+    </script>
+
+</body>
+</html>

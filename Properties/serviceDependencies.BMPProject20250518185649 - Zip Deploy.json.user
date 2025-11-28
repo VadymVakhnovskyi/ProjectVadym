@@ -1,0 +1,45 @@
+{
+  "dependencies": {
+    "mssql2": {
+      "restored": true,
+      "restoreTime": "2025-05-18T18:58:55.1231229Z"
+    }
+  },
+  "parameters": {
+    "BMPProject20250518185649.resourceGroupLocation": {
+      "Name": "BMPProject20250518185649.resourceGroupLocation",
+      "Type": null,
+      "Value": "canadacentral"
+    },
+    "mssql2.serviceConnectorResourceGroupName": {
+      "Name": "mssql2.serviceConnectorResourceGroupName",
+      "Type": "resourceGroup",
+      "Value": "BMPProject20250518185649ResourceGroup"
+    },
+    "BMPProject20250518185649.resourceName": {
+      "Name": "BMPProject20250518185649.resourceName",
+      "Type": null,
+      "Value": "BMPProject20250518185649"
+    },
+    "mssql2.resourceGroupName": {
+      "Name": "mssql2.resourceGroupName",
+      "Type": "resourceGroup",
+      "Value": "BMPProject20250518185649ResourceGroup"
+    },
+    "mssql2.subscriptionId": {
+      "Name": "mssql2.subscriptionId",
+      "Type": "subscription",
+      "Value": "a18a0b44-fc88-43ff-9e8c-cdb8f5cc9b7a"
+    },
+    "BMPProject20250518185649.resourceGroupName": {
+      "Name": "BMPProject20250518185649.resourceGroupName",
+      "Type": "resourceGroup",
+      "Value": "BMPProject20250518185649ResourceGroup"
+    },
+    "BMPProject20250518185649.subscriptionId": {
+      "Name": "BMPProject20250518185649.subscriptionId",
+      "Type": "subscription",
+      "Value": "a18a0b44-fc88-43ff-9e8c-cdb8f5cc9b7a"
+    }
+  }
+}
